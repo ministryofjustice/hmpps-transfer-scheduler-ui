@@ -73,14 +73,14 @@ test.describe('/search-prisoner/schedule-a-transfer', () => {
     await testPage.searchField().fill('test')
     await testPage.clickButton('Search')
 
-    await testPage.verifyTableRow(1, ['Name One', 'A1234EA', 'Loc-1'])
-    await expect(testPage.link('Schedule a transfer for Name One')).toHaveAttribute(
+    await testPage.verifyTableRow(1, ['One, Name', 'A1234EA', 'Loc-1'])
+    await expect(testPage.link('Schedule a transfer for One, Name')).toHaveAttribute(
       'href',
       /\/schedule-a-transfer\/start\/A1234EA/,
     )
 
-    await testPage.verifyTableRow(2, ['Another Two', 'A2345EA', 'Loc-2'])
-    await expect(testPage.link('Schedule a transfer for Another Two')).toHaveAttribute(
+    await testPage.verifyTableRow(2, ['Two, Another', 'A2345EA', 'Loc-2'])
+    await expect(testPage.link('Schedule a transfer for Two, Another')).toHaveAttribute(
       'href',
       /\/schedule-a-transfer\/start\/A2345EA/,
     )
