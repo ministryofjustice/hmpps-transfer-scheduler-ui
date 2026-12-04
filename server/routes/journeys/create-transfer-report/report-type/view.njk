@@ -23,7 +23,7 @@
           }
         },
         hint: { html: govukWarningText({
-          text: "You should use a DPS link instead of a printed report whenever possible",
+          text: "You should use the DPS link instead of the printable report whenever possible",
           iconFallbackText: "Warning"
         }) },
         items: [
@@ -33,7 +33,7 @@
           },
           {
             value: 'PRINT',
-            text: "Share a printed report with someone without access to DPS (not recommended)"
+            text: "Share a printable report with someone without access to DPS (not recommended)"
           }
         ] | setCheckedValue(priority)
       }) }}
