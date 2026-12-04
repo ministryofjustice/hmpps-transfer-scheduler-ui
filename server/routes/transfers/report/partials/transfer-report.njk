@@ -187,21 +187,39 @@
 
 <style nonce="{{ cspNonce }}">
   @media print {
-    @page {
-      @top-center {
-        content: 'Printing is not available for this report. \a View the report in your browser instead.';
-        white-space: pre;
-        font-weight: bold;
+    {% if printableReport %}
+      @page {
+        @top-center {
+          content: 'RESTRICTED \a Report prepared by {{ user.displayName or user.name }} on {{ timestamp | formatDate("d MMMM yyyy 'at' HH:mm") }}';
+          white-space: pre;
+          font-weight: bold;
+        }
+        @bottom-center {
+          content: 'RESTRICTED \a Report prepared by {{ user.displayName or user.name }} on {{ timestamp | formatDate("d MMMM yyyy 'at' HH:mm") }}';
+          white-space: pre;
+          font-weight: bold;
+        }
+        @bottom-right {
+          content: "Page " counter(page) "/" counter(pages);
+        }
       }
-      @bottom-center {
-        content: 'Printing is not available for this report. \a View the report in your browser instead.';
-        white-space: pre;
-        font-weight: bold;
+    {% else %}
+      @page {
+        @top-center {
+          content: 'Printing is not available for this report. \a View the report in your browser instead.';
+          white-space: pre;
+          font-weight: bold;
+        }
+        @bottom-center {
+          content: 'Printing is not available for this report. \a View the report in your browser instead.';
+          white-space: pre;
+          font-weight: bold;
+        }
       }
-    }
 
-    body {
-      display: none;
-    }
+      body {
+        display: none;
+      }
+    {% endif %}
   }
 </style>
