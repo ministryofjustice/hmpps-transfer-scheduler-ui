@@ -47,6 +47,7 @@
 
       {% if backUrl %}
         {{ govukBackLink({
+          classes: 'govuk-!-display-none-print',
           text: backLabel or "Back",
           href: backUrl
         }) }}

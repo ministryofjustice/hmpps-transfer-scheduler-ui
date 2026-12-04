@@ -144,6 +144,7 @@ type CreateTransferReportJourney = {
   backUrl: string
   historyQuery: string
 } & Partial<{
+  type: 'LINK' | 'PRINT'
   destination: CodedDescription
   linkId: string
 }>

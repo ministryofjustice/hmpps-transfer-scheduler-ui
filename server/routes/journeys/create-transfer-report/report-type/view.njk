@@ -1,0 +1,48 @@
+{% extends "partials/layout.njk" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% set pageTitle = 'How will you share the transfer report - Create a transfer report' %}
+
+{% block innerContent %}
+  <div class="govuk-width-container placeholder-background">
+    <span class="govuk-caption-l">Create a transfer report</span>
+
+    <form method="post">
+      <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+
+      {{ govukRadios({
+        name: "type",
+        errorMessage: validationErrors | findError('type'),
+        fieldset: {
+          legend: {
+            text: 'How will you share the transfer report?',
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--xl"
+          }
+        },
+        hint: { html: govukWarningText({
+          text: "You should use a DPS link instead of a printed report whenever possible",
+          iconFallbackText: "Warning"
+        }) },
+        items: [
+          {
+            value: 'LINK',
+            text: "Share a DPS link with the transfer destination prison"
+          },
+          {
+            value: 'PRINT',
+            text: "Share a printed report with someone without access to DPS (not recommended)"
+          }
+        ] | setCheckedValue(priority)
+      }) }}
+
+      {{ govukButton({
+        classes: 'govuk-!-margin-top-6',
+        text: "Continue",
+        preventDoubleClick: true
+      }) }}
+    </form>
+  </div>
+{% endblock %}
