@@ -6,7 +6,7 @@
 {% set pageTitle = 'How will you share the transfer report - Create a transfer report' %}
 
 {% block innerContent %}
-  <div class="govuk-width-container placeholder-background">
+  <div class="govuk-width-container">
     <span class="govuk-caption-l">Create a transfer report</span>
 
     <form method="post">
@@ -35,7 +35,7 @@
             value: 'PRINT',
             text: "Share a printable report with someone without access to DPS (not recommended)"
           }
-        ] | setCheckedValue(priority)
+        ] | setCheckedValue(type)
       }) }}
 
       {{ govukButton({

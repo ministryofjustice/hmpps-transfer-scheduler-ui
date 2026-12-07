@@ -75,7 +75,7 @@ test.describe('/create-transfer-report/select-transfer', () => {
 
     // verify next page routing
     await testPage.clickButton('Create report without transfer')
-    expect(page.url()).toMatch(/\/create-transfer-report\/destination/)
+    expect(page.url()).toMatch(/\/create-transfer-report\/report-type/)
   })
 
   test('should show fallback option to create a report without a transfer page', async ({ page }) => {
@@ -98,6 +98,6 @@ test.describe('/create-transfer-report/select-transfer', () => {
 
     // verify next page routing
     await testPage.clickButton('Create report without transfer')
-    expect(page.url()).toMatch(/\/create-transfer-report\/destination/)
+    expect(page.url()).toMatch(/\/create-transfer-report\/report-type/)
   })
 })

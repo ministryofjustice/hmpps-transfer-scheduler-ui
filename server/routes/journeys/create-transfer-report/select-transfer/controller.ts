@@ -4,7 +4,6 @@ import TransferSchedulerService from '../../../../services/apis/transferSchedule
 import { components } from '../../../../@types/transferSchedulerApi'
 import { setPaginationLocals } from '../../../../views/partials/simplePagination/utils'
 import { getApiUserErrorMessage } from '../../../../utils/utils'
-import { Feature, featureEnabled } from '../../../../utils/featureFlag'
 
 export class CreateTransferReportSelectTransferController {
   constructor(private readonly transferSchedulerService: TransferSchedulerService) {}
@@ -47,10 +46,6 @@ export class CreateTransferReportSelectTransferController {
   }
 
   POST = async (_req: Request, res: Response) => {
-    if (featureEnabled(res.locals.user, Feature.DEV_LED)) {
-      res.redirect('report-type')
-      return
-    }
-    res.redirect('destination')
+    res.redirect('report-type')
   }
 }
