@@ -7,7 +7,7 @@ export class CreateReportDestinationPage extends BaseTestPage {
       title: 'Enter a destination for this prisoner - Create a transfer report - DPS',
       caption: 'Create a transfer report',
       heading: /Enter a destination for (.+?)/,
-      backUrl: /select-transfer/,
+      backUrl: /report-type/,
     })
   }
 
