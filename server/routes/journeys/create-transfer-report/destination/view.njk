@@ -16,19 +16,19 @@
       <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
 
       {{ govukSelect({
-        id: "destination",
-        name: "destination",
-        label: { text: "Enter a destination for " + prisonerDetails | firstNameSpaceLastName, classes: "govuk-label--l", isPageHeading: true },
-        hint: { text: "Start typing a prison name" },
-        items: prisons | fromCodedDescription | addSelectValue('') | setSelectedValue(destination),
-        errorMessage: validationErrors | findError('destination')
-      }) }}
+          id: "destination",
+          name: "destination",
+          label: { text: "Enter a destination for " + prisonerDetails | firstNameSpaceLastName, classes: "govuk-label--l", isPageHeading: true },
+          hint: { text: "Start typing a prison name" },
+          items: prisons | fromCodedDescription | addSelectValue('') | setSelectedValue(destination),
+          errorMessage: validationErrors | findError('destination')
+        }) }}
 
       {{ govukButton({
-        classes: 'govuk-!-margin-top-6',
-        text: "Continue",
-        preventDoubleClick: true
-      }) }}
+          classes: 'govuk-!-margin-top-6',
+          text: "Continue",
+          preventDoubleClick: true
+        }) }}
     </form>
   </div>
 {% endblock %}
