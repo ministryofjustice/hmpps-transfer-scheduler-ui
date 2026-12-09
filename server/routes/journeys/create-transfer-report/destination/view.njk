@@ -1,47 +1,30 @@
 {% extends "partials/layout.njk" %}
 {% from "govuk/components/select/macro.njk" import govukSelect %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
-{%- from "moj/components/add-another/macro.njk" import mojAddAnother -%}
 
 {% set pageTitle = 'Enter a destination for this prisoner - Create a transfer report' %}
 
-{% block meta %}
-  <meta name="autocompleteElements" content="destination"/>
-{% endblock %}
-
 {% block innerContent %}
-  <div class="govuk-width-container">
-    <span class="govuk-caption-l">Create a transfer report</span>
-    <h1 class="govuk-heading-l">Select destination prisons that will receive the transfer report for {{ prisonerDetails | firstNameSpaceLastName }}</h1>
+<div class="govuk-width-container">
+  <span class="govuk-caption-l">Create a transfer report</span>
 
-    <form method="post">
-      <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
 
-      {{ mojAddAnother({
-        id: "add-accounts",
-        itemLabel: "Destination",
-        layout: 'inline',
-        items: [
-          {
-            fieldset: {
-              html: govukSelect({
-                id: "destination",
-                name: "destination",
-                label: { text: "Select a destination", classes: "govuk-label--m", isPageHeading: false },
-                items: prisons | fromCodedDescription | addSelectValue('') | setSelectedValue(destination),
-                errorMessage: validationErrors | findError('destination')
-              })
-            }
-          }
-        ]
+    {{ govukSelect({
+        id: "destination",
+        name: "destination",
+        label: { text: "Enter a destination for " + prisonerDetails | firstNameSpaceLastName, classes: "govuk-label--l", isPageHeading: true },
+        hint: { text: "Start typing a prison name" },
+        items: prisons | fromCodedDescription | addSelectValue('') | setSelectedValue(destination),
+        errorMessage: validationErrors | findError('destination')
       }) }}
 
-
-      {{ govukButton({
+    {{ govukButton({
         classes: 'govuk-!-margin-top-6',
         text: "Continue",
         preventDoubleClick: true
       }) }}
-    </form>
-  </div>
-{% endblock %}
+  </form>
+</div>
+  {% endblock %}
