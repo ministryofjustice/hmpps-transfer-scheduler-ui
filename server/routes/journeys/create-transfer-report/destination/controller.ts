@@ -12,7 +12,7 @@ export class CreateTransferReportDestinationController {
     if (!prisons) throw new Error('Unable to get list of prisons')
 
     res.render('create-transfer-report/destination/view', {
-      backUrl: 'select-transfer',
+      backUrl: 'report-type',
       destination: res.locals.formResponses?.['destination'] ?? destination?.code,
       prisons: prisons.filter(({ code }) => code !== res.locals.user.getActiveCaseloadId()),
     })

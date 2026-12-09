@@ -53,7 +53,7 @@ test.describe('/create-transfer-report/report', () => {
 
   test('should create transfer report without a report', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-    await await startJourney(page, uuidV4())
+    await startJourney(page, uuidV4())
 
     // verify page content
     const testPage = await new CreateReportShareLinkPage(page).verifyContent()

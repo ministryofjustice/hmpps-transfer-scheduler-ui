@@ -7,7 +7,6 @@ import journeyStateGuard from '../../../middleware/journey/journeyStateGuard'
 import { CreateTransferReportSelectTransferRoutes } from './select-transfer/routes'
 import { CreateTransferReportDestinationRoutes } from './destination/routes'
 import { CreateTransferReportShareLinkRoutes } from './report/routes'
-import { Feature, requireFeatureFlag } from '../../../utils/featureFlag'
 import { CreateTransferReportTypeRoutes } from './report-type/routes'
 import { CreateTransferReportPrintRoutes } from './print/routes'
 
@@ -49,11 +48,10 @@ export const CreateTransferReportRoutes = (services: Services) => {
   )
 
   router.use('/select-transfer', CreateTransferReportSelectTransferRoutes(services))
+  router.use('/report-type', CreateTransferReportTypeRoutes())
+  router.use('/print', CreateTransferReportPrintRoutes(services))
   router.use('/destination', CreateTransferReportDestinationRoutes(services))
   router.use('/report', CreateTransferReportShareLinkRoutes(services))
-
-  router.use('/report-type', requireFeatureFlag(Feature.DEV_LED), CreateTransferReportTypeRoutes())
-  router.use('/print', requireFeatureFlag(Feature.DEV_LED), CreateTransferReportPrintRoutes(services))
 
   return router
 }
