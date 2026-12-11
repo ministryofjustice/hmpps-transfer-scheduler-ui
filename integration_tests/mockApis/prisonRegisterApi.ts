@@ -21,10 +21,12 @@ export const stubGetPrisons = () =>
       {
         prisonId: 'P1',
         prisonName: 'Prison One',
+        active: true,
       },
       {
         prisonId: 'P2',
         prisonName: 'Prison Two',
+        active: true,
       },
     ],
   })
