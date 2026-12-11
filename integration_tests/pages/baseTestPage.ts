@@ -5,19 +5,22 @@ import { deserialiseHistory } from '../../server/middleware/history/historyMiddl
 export class BaseTestPage {
   constructor(public readonly page: Page) {}
 
-  async verify({
-    pageUrl,
-    title,
-    heading,
-    caption,
-    backUrl,
-  }: {
-    pageUrl: RegExp
-    title: string | RegExp
-    heading: string | RegExp
-    caption?: string | RegExp
-    backUrl?: RegExp
-  }) {
+  async verify(
+    {
+      pageUrl,
+      title,
+      heading,
+      caption,
+      backUrl,
+    }: {
+      pageUrl: RegExp
+      title: string | RegExp
+      heading: string | RegExp
+      caption?: string | RegExp
+      backUrl?: RegExp
+    },
+    noJs: boolean = false,
+  ) {
     expect(this.stripHistoryParam(this.page.url())).toMatch(pageUrl)
     expect(await this.page.title()).toMatch(title)
     await expect(this.page.locator('h1')).toContainText(heading)
@@ -29,11 +32,14 @@ export class BaseTestPage {
       expect(this.stripHistoryParam(url!)).toMatch(backUrl)
     }
 
-    const accessibilityScanResults = await new AxeBuilder({ page: this.page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .disableRules(['aria-allowed-attr']) // Temporary rule whilst this issue is resolved https://github.com/w3c/aria/issues/1404
-      .analyze()
-    expect(accessibilityScanResults.violations).toHaveLength(0)
+    if (!noJs) {
+      const accessibilityScanResults = await new AxeBuilder({ page: this.page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .disableRules(['aria-allowed-attr']) // Temporary rule whilst this issue is resolved https://github.com/w3c/aria/issues/1404
+        .analyze()
+      expect(accessibilityScanResults.violations).toHaveLength(0)
+    }
+
     return this
   }
 

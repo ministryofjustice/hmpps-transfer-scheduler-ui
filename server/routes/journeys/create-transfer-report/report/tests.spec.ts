@@ -45,7 +45,7 @@ test.describe('/create-transfer-report/report', () => {
       createTransferReport: {
         backUrl: 'backUrl',
         historyQuery: '',
-        destination: { code: 'P1', description: 'Prison One' },
+        destination: [{ code: 'P1', description: 'Prison One' }],
       },
     })
     await page.goto(`/${journeyId}/create-transfer-report/report`)

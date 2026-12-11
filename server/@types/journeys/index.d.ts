@@ -145,6 +145,6 @@ type CreateTransferReportJourney = {
   historyQuery: string
 } & Partial<{
   type: 'LINK' | 'PRINT'
-  destination: CodedDescription
+  destination: CodedDescription[]
   linkId: string
 }>

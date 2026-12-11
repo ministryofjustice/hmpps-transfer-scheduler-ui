@@ -1,34 +1,61 @@
 {% extends "partials/layout.njk" %}
 {% from "govuk/components/select/macro.njk" import govukSelect %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
+{%- from "moj/components/add-another/macro.njk" import mojAddAnother -%}
 
 {% set pageTitle = 'Enter a destination for this prisoner - Create a transfer report' %}
 
 {% block meta %}
-  <meta name="autocompleteElements" content="destination"/>
+  <meta name="autocompleteElements" content="destination*"/>
 {% endblock %}
 
 {% block innerContent %}
   <div class="govuk-width-container">
     <span class="govuk-caption-l">Create a transfer report</span>
+    <h1 class="govuk-heading-l">Enter a destination for {{ prisonerDetails | firstNameSpaceLastName }}</h1>
+    <p id="destination-hint" class="govuk-hint">Start typing a prison name. You will be able to add more than one destination.</p>
 
     <form method="post">
       <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
 
-      {{ govukSelect({
-          id: "destination",
-          name: "destination",
-          label: { text: "Enter a destination for " + prisonerDetails | firstNameSpaceLastName, classes: "govuk-label--l", isPageHeading: true },
-          hint: { text: "Start typing a prison name" },
-          items: prisons | fromCodedDescription | addSelectValue('') | setSelectedValue(destination),
-          errorMessage: validationErrors | findError('destination')
+      {% set fieldsets = [] %}
+      {% for destination in destinations %}
+        {% set fieldsets = (fieldsets.push({
+          fieldset: { html: govukSelect({
+                  id: "destination[" + loop.index0 + "]",
+                  name: "destination[" + loop.index0 + "]",
+                  label: { text: "Select a destination", classes: "govuk-visually-hidden", isPageHeading: false },
+                  items: prisons | fromCodedDescription | addSelectValue('') | setSelectedValue(destination),
+                  errorMessage: validationErrors | findError('destination[' + loop.index0 + "]"),
+                  attributes: {
+                    "data-id": "destination[%index%]",
+                    "data-name": "destination[%index%]"
+                  }
+                }) }
+        }), fieldsets) %}
+      {% endfor %}
+
+      {{ mojAddAnother({
+          id: "add-destination",
+          itemLabel: "destination",
+          layout: 'inline',
+          items: fieldsets
         }) }}
 
       {{ govukButton({
           classes: 'govuk-!-margin-top-6',
+          name: "save",
           text: "Continue",
           preventDoubleClick: true
         }) }}
     </form>
   </div>
+{% endblock %}
+
+{% block pageScripts %}
+  <script nonce="{{ cspNonce }}">
+    document.querySelector(".moj-add-another__items").addEventListener('components-init', () => {
+      window.initAutoComplete()
+    })
+  </script>
 {% endblock %}
