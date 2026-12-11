@@ -127,7 +127,6 @@ export class BaseTestPage {
   }
 
   private stripHistoryParam(url: string) {
-    return url
     const actualUrl = new URL(
       url.startsWith('http') ? url : `http://localhost:3000${url.startsWith('/') ? url : `/${url}`}`,
     )
