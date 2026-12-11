@@ -34,7 +34,7 @@ export class CreateTransferReportShareLinkController {
       linkId,
       {
         prisonNumber: req.journeyData.prisonerDetails!.prisonerNumber,
-        destination: req.journeyData.createTransferReport!.destination!.code,
+        destination: req.journeyData.createTransferReport!.destination!.map(({ code }) => code).join(','),
       },
       7 * 24 * 3600,
     )

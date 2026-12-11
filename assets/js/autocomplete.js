@@ -32,39 +32,44 @@ function AutoComplete(meta) {
 
   var autocompleteElements = this.meta.content.split(',')
   autocompleteElements.forEach(el => {
-    var selectElement = document.querySelector(`#${el}`)
-    accessibleAutocomplete.enhanceSelectElement({
-      selectElement,
-      showAllValues: true,
-      preserveNullOptions: true,
-      displayMenu: 'overlay',
-      templates: {
-        suggestion: option => escapeHtml(option), // escape html which may have been injected to the component
-      },
-    })
+    Array.from(document.querySelectorAll(el.endsWith('*')? `select[id^="${el.substring(0, el.length - 1)}"]` : `#${el}`)).forEach(
+      selectElement => {
+        if (document.querySelector(`input[id="${selectElement.id}"]`)) return // skip element if it has already been initiated
 
-    selectElement = document.querySelector(`#${el}`)
-    // By default accessible-autocomplete creates an input element with type="text".
-    // We want to use type="search" to enable the clear button (cross) on these inputs
-    selectElement.setAttribute('type', 'search')
+        accessibleAutocomplete.enhanceSelectElement({
+          selectElement,
+          showAllValues: true,
+          preserveNullOptions: true,
+          displayMenu: 'overlay',
+          templates: {
+            suggestion: option => escapeHtml(option), // escape html which may have been injected to the component
+          },
+        })
 
-    selectElement.setAttribute('aria-describedby', `${el}__assistiveHint ${el}-error ${el}-hint`)
+        selectElement = selectElement.tagName.toUpperCase() === 'SELECT' ? selectElement :  document.querySelector(`#${el}`)
+        // By default accessible-autocomplete creates an input element with type="text".
+        // We want to use type="search" to enable the clear button (cross) on these inputs
+        selectElement.setAttribute('type', 'search')
 
-    // There is a bug(?) where the scroll bar of a child element will trigger a "blur" event when it has a parent with a
-    // tabindex of -1. Because dialogs typically use tabindex=-1 to recieve programmatic focus, and this autocomplete
-    // component uses blur events to close the autocomplete menu, it means the autocomplete will close when using the
-    // scroll bar. This fix adds a tabindex=-1 to the wrapper of the autocomplete then supresses blur events that occur
-    // within the wrapper such as clicking scrollbars.
-    selectElement.parentNode.setAttribute('tabindex', -1)
-    selectElement.parentNode.addEventListener(
-      'blur',
-      e => {
-        if (e.relatedTarget && e.relatedTarget.classList.contains('autocomplete__wrapper')) {
-          e.stopImmediatePropagation()
-          setTimeout(() => selectElement.focus(), 10)
-        }
-      },
-      true,
+        selectElement.setAttribute('aria-describedby', `${el}__assistiveHint ${el}-error ${el}-hint`)
+
+        // There is a bug(?) where the scroll bar of a child element will trigger a "blur" event when it has a parent with a
+        // tabindex of -1. Because dialogs typically use tabindex=-1 to recieve programmatic focus, and this autocomplete
+        // component uses blur events to close the autocomplete menu, it means the autocomplete will close when using the
+        // scroll bar. This fix adds a tabindex=-1 to the wrapper of the autocomplete then supresses blur events that occur
+        // within the wrapper such as clicking scrollbars.
+        selectElement.parentNode.setAttribute('tabindex', -1)
+        selectElement.parentNode.addEventListener(
+          'blur',
+          e => {
+            if (e.relatedTarget && e.relatedTarget.classList.contains('autocomplete__wrapper')) {
+              e.stopImmediatePropagation()
+              setTimeout(() => selectElement.focus(), 10)
+            }
+          },
+          true,
+        )
+      }
     )
   })
 }

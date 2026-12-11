@@ -52,9 +52,11 @@ export class TransferShareReportController {
         return res.notFound()
       }
 
+      const destinationPrisons = shareLink.destination.split(',')
+
       if (
         !res.locals.user.caseLoads?.find(
-          ({ caseLoadId }) => caseLoadId === prisoner!.prisonId || caseLoadId === shareLink.destination,
+          ({ caseLoadId }) => caseLoadId === prisoner!.prisonId || destinationPrisons.includes(caseLoadId),
         )
       ) {
         return res.notAuthorised()

@@ -43,7 +43,8 @@ export const CreateTransferReportRoutes = (services: Services) => {
       next()
     },
     journeyStateGuard({
-      report: (req: Request) => (req.journeyData.createTransferReport!.destination ? undefined : '/destination'),
+      report: (req: Request) =>
+        req.journeyData.createTransferReport!.destination?.length ? undefined : '/destination',
     }),
   )
 
