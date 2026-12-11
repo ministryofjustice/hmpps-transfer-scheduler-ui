@@ -41,12 +41,12 @@ export default class PrisonRegisterService {
     const cached = await this.cache.get(cacheKey)
     if (cached) return cached
 
-    const prisons = (await this.apiClient.withContext(context).get<Prison[]>({ path: `/prisons` })).map(
-      ({ prisonId, prisonName }) => ({
+    const prisons = (await this.apiClient.withContext(context).get<Prison[]>({ path: `/prisons` }))
+      .filter(({ active }) => active)
+      .map(({ prisonId, prisonName }) => ({
         code: prisonId,
         description: prisonName,
-      }),
-    )
+      }))
 
     await this.cache.set(cacheKey, prisons, this.CACHE_TIMEOUT)
     return prisons
