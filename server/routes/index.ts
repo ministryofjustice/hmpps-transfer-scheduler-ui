@@ -17,6 +17,7 @@ import { ManageTransferRoutes } from './transfers/routes'
 import { BrowsePlannedTransfersRoutes } from './planned-transfers/routes'
 import sanitiseUrl from '../middleware/sanitiseUrl'
 import { BulkEditTransfersSearchTransfersRoutes } from './bulk-edit-transfers/routes'
+import { TransferHistoryRoutes } from './view-transfer-history/routes'
 
 export default function routes(services: Services): Router {
   const { router, get } = BaseRouter()
@@ -85,6 +86,11 @@ export default function routes(services: Services): Router {
     '/bulk-edit-transfers',
     requirePermissions(UserPermissionLevel.MANAGE),
     BulkEditTransfersSearchTransfersRoutes(services),
+  )
+  router.use(
+    '/view-transfer-history',
+    requirePermissions(UserPermissionLevel.VIEW_ONLY),
+    TransferHistoryRoutes(services),
   )
 
   router.use(insertJourneyIdentifier())
