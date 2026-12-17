@@ -1,0 +1,168 @@
+{% extends "partials/layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "govuk/components/select/macro.njk" import govukSelect %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+{% from "moj/components/date-picker/macro.njk" import mojDatePicker %}
+{% from "partials/hiddenInputs/macro.njk" import hiddenInputs %}
+{% from "partials/simplePagination/macro.njk" import simplePagination %}
+{% from "partials/cardTable/macro.njk" import cardTable %}
+{% from "partials/statusTag/macro.njk" import statusTag %}
+
+{% set fullWidth = true %}
+{% set pageTitle = 'Transfer history - View a prisoners transfer history' %}
+
+{% block meta %}
+  <meta name="autocompleteElements" content="reason"/>
+{% endblock %}
+
+{% block innerContent %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">View a prisoners transfer history</span>
+      <h1 class="govuk-heading-l">{{ prisonerDetails | firstNameSpaceLastName | possessiveComma }} transfer history</h1>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-quarter govuk-!-display-none-print">
+      <section role="region" aria-label="Search Filters">
+        <form class="hmpps-side-filter" method="GET">
+          {{ hiddenInputs(query | getQueryEntries(['size', 'history'])) }}
+          <h2 class="hmpps-side-filter__header">Filter</h2>
+
+          <div class="hmpps-side-filter__content">
+            {{ govukSelect({
+                id: "reason",
+                name: "reason",
+                label: { text: "Reason", classes: "govuk-label--m" },
+                hint: { text: "For example, Medical" },
+                items: reasons | fromCodedDescription | addSelectValue('') | setSelectedValue(reason),
+                errorMessage: validationErrors | findError('reason')
+              }) }}
+
+            {{ govukCheckboxes({
+                id: "status",
+                name: "status",
+                fieldset: {
+                  legend: {
+                    text: "Status",
+                    classes: "govuk-fieldset__legend--m"
+                  }
+                },
+                classes: "govuk-checkboxes--small",
+                errorMessage: validationErrors | findError('status'),
+                items: [
+                  {
+                    value: 'SCHEDULED',
+                    text: "Scheduled"
+                  },
+                  {
+                    value: 'IN_TRANSIT',
+                    text: "In transit"
+                  },
+                  {
+                    value: 'COMPLETED',
+                    text: "Completed"
+                  },
+                  {
+                    value: 'EXPIRED',
+                    text: "Expired"
+                  },
+                  {
+                    value: 'CANCELLED',
+                    text: "Cancelled"
+                  }
+                ] | setCheckedValue(status or '')
+              }) }}
+          </div>
+
+          {{ govukButton({
+              text: "Apply",
+              preventDoubleClick: true
+            }) }}
+        </form>
+      </section>
+    </div>
+
+    <div class="govuk-grid-column-three-quarters print-full-width">
+      {% if hasValidationError %}
+        <p class="govuk-!-margin-bottom-6"><strong>Enter a valid filter to search and view transfers.</strong></p>
+      {% elseif not results.length %}
+        <p class="govuk-!-margin-bottom-6"><strong>No transfers match your search.</strong></p>
+      {% else %}
+      <div class="govuk-!-display-none-print govuk-!-margin-bottom-5 govuk-grid-row">
+        <div class="govuk-grid-column-one-third">
+          <form id="sortForm">
+            {{ hiddenInputs(query | getQueryEntries(['reason','status','size','history'])) }}
+            <label class="govuk-label" for="sort">Sort by</label>
+            <select class="govuk-select hmpps-sort-selector__select" id="sort" name="sort" value="{{ sort or 'start,asc' }}">
+              <option value="start,asc" {{ 'selected' if sort === 'start,asc' else '' }}>Start date (oldest)</option>
+              <option value="start,desc" {{ 'selected' if sort === 'start,desc' else '' }}>Start date (most recent)</option>
+            </select>
+            <button type="submit" data-prevent-double-click="true" class="govuk-button hmpps-sort-selector__sort-button">
+              Sort
+            </button>
+          </form>
+        </div>
+
+        <div class="govuk-grid-column-one-third">
+          <form id="sizeForm">
+            {{ hiddenInputs(query | getQueryEntries(['reason','status','sort','history'])) }}
+            <label class="govuk-label" for="size">Show results</label>
+            <select class="govuk-select hmpps-sort-selector__select" id="size" name="size" value="{{ size }}">
+              <option value="10" {{ 'selected' if size == '10' }}>10 per page</option>
+              <option value="25" {{ 'selected' if size == '25' }}>25 per page</option>
+              <option value="50" {{ 'selected' if size == '50' }}>50 per page</option>
+              <option value="100" {{ 'selected' if size == '100' }}>100 per page</option>
+            </select>
+            <button type="submit" data-prevent-double-click="true" class="govuk-button hmpps-sort-selector__sort-button">
+              Reload
+            </button>
+          </form>
+        </div>
+      </div>
+
+      {{ simplePagination(paginationParams) }}
+
+      {% set rows = [] %}
+      {% for result in results %}
+
+      {% set rows = (rows.push(
+              {
+                title: { text: 'From: ' + result.prison.name },
+                data: [
+                  result.destination.name,
+                  result.schedule.start | formatDate("d MMMM yyyy"),
+                  result.schedule.start | formatDate("HH:mm"),
+                  result.reason.description,
+                  result.logistics.description,
+                  { html: statusTag(result, 'float-right shift-right-20') }
+                ]
+              }
+            ), rows) %}
+      {% endfor %}
+
+      {{ cardTable({
+            columns: [
+              [
+                { text: 'Destination', width: 35 },
+                { text: 'Date', width: 30 },
+                { text: 'Time', width: 35 }
+              ],
+              [
+                { text: 'Reason', width: 35 },
+                { text: 'Escort details', width: 45 },
+                { text: '', width: 20 }
+              ]
+            ],
+            rows: rows
+          }) }}
+
+      {{ simplePagination(paginationParams) }}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

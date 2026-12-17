@@ -165,3 +165,13 @@ export const stubPutBulkTransfers = (
     urlPattern: '/transfer-scheduler-api/bulk/transfers',
     response: result,
   })
+
+export const stubSearchTransferHistory = (
+  prisonNumber: string,
+  response: components['schemas']['TransferSearchResponse'],
+) =>
+  successStub({
+    method: 'POST',
+    urlPattern: `/transfer-scheduler-api/search/people/${prisonNumber}/transfers`,
+    response,
+  })

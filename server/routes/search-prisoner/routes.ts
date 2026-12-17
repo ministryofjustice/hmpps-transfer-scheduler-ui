@@ -65,5 +65,18 @@ export const SearchPrisonerRoutes = ({ prisonerSearchService, populateDocumentTe
     }).GET_GENERATE_CHECKLIST,
   )
 
+  get(
+    '/view-transfer-history',
+    Page.SEARCH_PRISONER,
+    validateOnGET(schema, 'searchTerm'),
+    new SearchPrisonerController(prisonerSearchService, {
+      caption: 'View a prisoners transfer history',
+      action: {
+        label: 'View transfer history',
+        url: '/view-transfer-history/',
+      },
+    }).GET,
+  )
+
   return router
 }

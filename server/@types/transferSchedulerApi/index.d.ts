@@ -13,12 +13,12 @@ export interface paths {
     }
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
+     *             * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
      */
     get: operations['retrieveTransfer']
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
+     *             * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
      */
     put: operations['applyActions']
     post?: never
@@ -38,7 +38,7 @@ export interface paths {
     get?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__SYNC__RW
+     *             * ROLE_TRANSFERS__SYNC__RW
      */
     put: operations['syncTransfer']
     post?: never
@@ -58,7 +58,7 @@ export interface paths {
     get?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__SYNC__RW
+     *             * ROLE_TRANSFERS__SYNC__RW
      */
     put: operations['syncMovement']
     post?: never
@@ -78,7 +78,7 @@ export interface paths {
     get?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__SYNC__RW
+     *             * ROLE_TRANSFERS__SYNC__RW
      */
     put: operations['resync']
     post?: never
@@ -98,7 +98,7 @@ export interface paths {
     get?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__SYNC__RW
+     *             * ROLE_TRANSFERS__SYNC__RW
      */
     put: operations['moveTransfers']
     post?: never
@@ -118,7 +118,7 @@ export interface paths {
     get?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
+     *             * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
      */
     put: operations['bulkTransfers']
     post?: never
@@ -139,7 +139,7 @@ export interface paths {
     put?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
+     *             * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
      */
     post: operations['initiateTransfer']
     delete?: never
@@ -159,7 +159,7 @@ export interface paths {
     put?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
+     *             * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
      */
     post: operations['findTransfersForPrison']
     delete?: never
@@ -179,7 +179,7 @@ export interface paths {
     put?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
+     *             * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
      */
     post: operations['findTransfersForPerson']
     delete?: never
@@ -199,7 +199,7 @@ export interface paths {
     put?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_SCHEDULES__CLASHES__RO
+     *             * ROLE_SCHEDULES__CLASHES__RO
      */
     post: operations['findTapClashes']
     delete?: never
@@ -217,7 +217,7 @@ export interface paths {
     }
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
+     *             * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
      */
     get: operations['retrieveHistory']
     put?: never
@@ -237,14 +237,14 @@ export interface paths {
     }
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__SYNC__RW
+     *             * ROLE_TRANSFERS__SYNC__RW
      */
     get: operations['getTransfer']
     put?: never
     post?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__SYNC__RW
+     *             * ROLE_TRANSFERS__SYNC__RW
      */
     delete: operations['deleteTransfer']
     options?: never
@@ -261,16 +261,37 @@ export interface paths {
     }
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__SYNC__RW
+     *             * ROLE_TRANSFERS__SYNC__RW
      */
     get: operations['getMovement']
     put?: never
     post?: never
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__SYNC__RW
+     *             * ROLE_TRANSFERS__SYNC__RW
      */
     delete: operations['deleteMovement']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/schedule-replication/transfer-ids': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Finds the ids of scheduled transfers for the provided parameters.
+     * @description Requires one of the following roles:
+     *             * ROLE_TRANSFER_SCHEDULER__REPLICATION__RO
+     */
+    get: operations['schedulerIdSearch']
+    put?: never
+    post?: never
+    delete?: never
     options?: never
     head?: never
     patch?: never
@@ -285,7 +306,7 @@ export interface paths {
     }
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
+     *             * ROLE_TRANSFERS__TRANSFER_SCHEDULER_UI
      */
     get: operations['getDomain']
     put?: never
@@ -305,7 +326,7 @@ export interface paths {
     }
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFERS__SYNC__RW
+     *             * ROLE_TRANSFERS__SYNC__RW
      */
     get: operations['reconcile']
     put?: never
@@ -325,7 +346,7 @@ export interface paths {
     }
     /**
      * @description Requires one of the following roles:
-     *     * ROLE_TRANSFER_SCHEDULER__TRANSFER__RO
+     *             * ROLE_TRANSFER_SCHEDULER__TRANSFER__RO
      *     * ROLE_TRANSFER_SCHEDULER__TRANSFER__RW
      */
     get: operations['getTransferForIntegration']
@@ -404,11 +425,11 @@ export interface components {
       type: 'MakeUnscheduled'
     } & Omit<components['schemas']['TransferAction'], 'type'>
     MovementRequest: {
+      /** Format: date-time */
+      occurredAt: string
       destinationCode: string
       logisticsCode: string
       reasonCode: string
-      /** Format: date-time */
-      occurredAt: string
       comments?: string | null
     }
     PlanTransfer: {
@@ -486,7 +507,7 @@ export interface components {
       dpsId?: string | null
       /** Format: int64 */
       eventId?: number | null
-      waitlist?: components['schemas']['SyncWaitlist']
+      waitlist?: components['schemas']['SyncWaitlist'] | null
       schedule: components['schemas']['SyncSchedule'] | null
       cancellationReason?: string | null
     }
@@ -532,7 +553,7 @@ export interface components {
       fromAgyLocId: string
       toAgyLocId: string
       active?: boolean | null
-      commentText?: string
+      commentText?: string | null
     }
     SyncMovementRequest: {
       /** Format: date-time */
@@ -709,9 +730,9 @@ export interface components {
       /** Format: int32 */
       page: number
       /** Format: date */
-      end?: string | null
-      /** Format: date */
       start?: string | null
+      /** Format: date */
+      end?: string | null
       query?: string | null
     }
     ScheduledSearchRequest: Omit<
@@ -802,6 +823,21 @@ export interface components {
     PersonClashes: {
       personIdentifier: components['schemas']['ClashPersonIdentifier']
       clashes: components['schemas']['Clash'][]
+    }
+    ErrorResponse: {
+      /** Format: int32 */
+      status: number
+      errorCode?: string | null
+      userMessage?: string | null
+      developerMessage?: string | null
+      moreInfo?: string | null
+    }
+    IdResponse: {
+      /** Format: uuid */
+      id: string
+    }
+    IdSearchResponse: {
+      content: components['schemas']['IdResponse'][]
     }
     ReferenceDataResponse: {
       domain: components['schemas']['CodedDescription']
@@ -1244,6 +1280,80 @@ export interface operations {
           [name: string]: unknown
         }
         content?: never
+      }
+    }
+  }
+  schedulerIdSearch: {
+    parameters: {
+      query: {
+        /** @description Start date (inclusive) of the window to retrieve ids for. */
+        start: string
+        /** @description End date (inclusive) of the window to retrieve ids for. */
+        end: string
+        /**
+         * @description Optional filter to restrict response to a given prison
+         * @example MDI
+         */
+        prisonCode?: string
+        /**
+         * @description Optional filter to restrict response to a given person in prison
+         * @example A1234BC
+         */
+        personIdentifier?: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The response was successful. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['IdSearchResponse']
+        }
+      }
+      /**
+       * @description Bad request, client error. The response will contain information about the error.
+       *     These are usually validation exceptions such as end must be after start.
+       */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Unauthorised, requires a valid Oauth2 token. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Forbidden, requires an appropriate role. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Too many requests. Limited to 4 concurrent requests per pod. */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['ErrorResponse']
+        }
       }
     }
   }

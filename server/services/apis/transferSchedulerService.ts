@@ -126,6 +126,19 @@ export default class TransferSchedulerService {
     })
   }
 
+  searchTransferHistory(
+    context: ApiRequestContext,
+    prisonNumber: string,
+    request: components['schemas']['PersonTransferSearchRequest'],
+  ) {
+    return this.apiClient
+      .withContext({ ...context, readOnly: true })
+      .post<components['schemas']['TransferSearchResponse']>({
+        path: `/search/people/${prisonNumber}/transfers`,
+        data: request,
+      })
+  }
+
   private handleGetError = (error: unknown) => {
     const statusCode = (error as { data?: { status?: number } })?.data?.status
     if (statusCode && statusCode >= 400 && statusCode <= 499) return null
