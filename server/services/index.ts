@@ -1,5 +1,6 @@
 import { PermissionsService } from '@ministryofjustice/hmpps-prison-permissions-lib'
 import { telemetry } from '@ministryofjustice/hmpps-azure-telemetry'
+import { Request } from 'express'
 import { dataAccess } from '../data'
 import AuditService from './auditService'
 import PrisonApiService from './apis/prisonApiService'
@@ -23,6 +24,8 @@ import ExternalMovementsService from './apis/externalMovementsService'
 import { ShareLink } from '../interfaces/shareLink'
 import PrisonerAlertsService from './apis/prisonerAlertsService'
 import CaseNotesService from './apis/caseNotesService'
+import CalculateReleaseDatesService from './apis/calculateReleaseDatesService'
+import TransferReportAdditionalDetailsService from './transferReportAdditionalDetailsService'
 
 export const services = () => {
   const { applicationInfo, hmppsAuditClient, hmppsAuthClient } = dataAccess()
@@ -42,24 +45,34 @@ export const services = () => {
   const transferSchedulerService = new TransferSchedulerService(hmppsAuthClient)
   const courtAppearanceSchedulerService = new CourtAppearanceSchedulerService(hmppsAuthClient)
   const externalMovementsService = new ExternalMovementsService(hmppsAuthClient)
-
+  const nonAssociationsService = new NonAssociationsService(hmppsAuthClient)
+  const prisonerAlertsService = new PrisonerAlertsService(hmppsAuthClient)
+  const caseNotesService = new CaseNotesService(hmppsAuthClient)
+  const calculateReleaseDatesService = new CalculateReleaseDatesService(hmppsAuthClient)
   return {
     applicationInfo,
     auditService: new AuditService(hmppsAuditClient),
     prisonApiService: new PrisonApiService(hmppsAuthClient, prisonerSearchService),
     prisonRegisterService: new PrisonRegisterService(hmppsAuthClient, cacheStore),
-    nonAssociationsService: new NonAssociationsService(hmppsAuthClient),
+    nonAssociationsService,
+    transferSchedulerService,
+    prisonerSearchService,
     checkClashesService: new CheckClashesService(
       courtAppearanceSchedulerService,
       externalMovementsService,
       transferSchedulerService,
     ),
-    transferSchedulerService,
-    prisonerSearchService,
-    prisonerAlertsService: new PrisonerAlertsService(hmppsAuthClient),
-    caseNotesService: new CaseNotesService(hmppsAuthClient),
+    transferReportAdditionalDetailsService: new TransferReportAdditionalDetailsService(
+      nonAssociationsService,
+      prisonerAlertsService,
+      caseNotesService,
+      calculateReleaseDatesService,
+    ),
     cacheStore,
     populatePrisonerMiddleware: populatePrisonerDetails(prisonPermissionsService),
+    populatePrisonerFromJourneyData: (
+      getPrisonerNumberFunction: (req: Request) => string | undefined = req => req.params['prisonNumber'] as string,
+    ) => populatePrisonerDetails(prisonPermissionsService, getPrisonerNumberFunction),
     populateTransferMiddleware: populateTransfer(transferSchedulerService, prisonerSearchService),
     populateDocumentTemplateMiddleware: populateDocumentTemplate(new DocumentGenerationService(hmppsAuthClient)),
     shareLinkStore: cacheStore('shareLink') as CacheInterface<ShareLink>,

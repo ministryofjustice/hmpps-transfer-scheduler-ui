@@ -92,7 +92,7 @@ test.describe('/create-transfer-report/select-transfer', () => {
     const testPage = await new CreateReportSelectTransferPage(page).verifyContent()
     await expect(
       page.getByText(
-        'Continue to create a transfer report without scheduling a transfer. You will need to select a destination prison.',
+        'Continue to create a transfer report without scheduling a transfer. Select a destination prison that is in the caseload of the person you want to share the report with.',
       ),
     ).toBeVisible()
 

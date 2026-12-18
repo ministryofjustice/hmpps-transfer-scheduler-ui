@@ -70,7 +70,7 @@ export const SearchPrisonerRoutes = ({ prisonerSearchService, populateDocumentTe
     Page.SEARCH_PRISONER,
     validateOnGET(schema, 'searchTerm'),
     new SearchPrisonerController(prisonerSearchService, {
-      caption: 'View a prisoners transfer history',
+      caption: 'View a prisoner’s transfer history',
       action: {
         label: 'View transfer history',
         url: '/view-transfer-history/',

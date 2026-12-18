@@ -8,10 +8,13 @@ import Prisoner from '../services/apis/model/prisoner'
 import { PrisonerDetails } from '../@types/journeys'
 import { getAlertFlags } from '../utils/alertFlags'
 
-export const populatePrisonerDetails = (prisonPermissionsService: PermissionsService) => [
+export const populatePrisonerDetails = (
+  prisonPermissionsService: PermissionsService,
+  getPrisonerNumberFunction: (req: Request) => string | undefined = req => req.params['prisonNumber'] as string,
+) => [
   prisonerPermissionsGuard(prisonPermissionsService, {
     requestDependentOn: [PrisonerBasePermission.read],
-    getPrisonerNumberFunction: req => req.params['prisonNumber'] as string,
+    getPrisonerNumberFunction,
   }),
   (req: Request, res: Response, next: NextFunction) => {
     res.locals.prisonerDetails = toPrisonerDetails(req.middleware!.prisonerData!)

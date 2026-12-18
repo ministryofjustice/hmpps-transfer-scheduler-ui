@@ -25,6 +25,7 @@ generic-service:
     EXTERNAL_MOVEMENTS_API_URL: "https://external-movements-api-preprod.hmpps.service.justice.gov.uk"
     PRISONER_ALERTS_API_URL: "https://alerts-api-preprod.hmpps.service.justice.gov.uk"
     CASE_NOTES_API_URL: "https://preprod.offender-case-notes.service.justice.gov.uk"
+    CALCULATE_RELEASE_DATES_API_URL: "https://calculate-release-dates-api-preprod.hmpps.service.justice.gov.uk"
     ENVIRONMENT_NAME: PRE-PRODUCTION
     SENTRY_ENVIRONMENT: PRE-PRODUCTION
     AUDIT_ENABLED: "true"

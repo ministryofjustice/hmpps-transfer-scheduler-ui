@@ -13,6 +13,7 @@ import { stubGetNonAssociations } from '../../../../../integration_tests/mockApi
 import { stubGetPrisonerAlerts } from '../../../../../integration_tests/mockApis/prisonerAlertsApi'
 import { stubSearchCaseNotes } from '../../../../../integration_tests/mockApis/caseNotesApi'
 import { TransferShareReportPage } from '../../../share-report/test.page'
+import { stubGetLatestReleaseDatesCalculations } from '../../../../../integration_tests/mockApis/calculateReleaseDatesApi'
 
 test.describe('/create-transfer-report/report', () => {
   test.beforeEach(async ({ page }) => {
@@ -31,6 +32,7 @@ test.describe('/create-transfer-report/report', () => {
       stubGetNonAssociations(testNonAssociationResponse),
       stubGetPrisonerAlerts(),
       stubSearchCaseNotes(),
+      stubGetLatestReleaseDatesCalculations(),
     ])
     await login(page)
   })

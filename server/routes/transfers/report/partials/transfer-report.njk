@@ -182,6 +182,67 @@
 
     <h2 class="govuk-heading-m">Cell Sharing Risk Assessment</h2>
     <p>{{ prisonerDetails.csra or 'Not provided' }}</p>
+
+    <h2 class="govuk-heading-m">Sentences</h2>
+
+    {% if prisonerDetails.allConvictedOffences.length %}
+      {% set rows = [] %}
+      {% for offence in prisonerDetails.allConvictedOffences %}
+        {% set rows = (rows.push([
+            {
+              text: offence.statuteCode
+            },
+            {
+              text: offence.offenceDescription
+            },
+            {
+              text: offence.offenceDate | formatDate('d MMMM yyyy')
+            },
+            {
+              text: offence.sentenceStartDate | formatDate('d MMMM yyyy')
+            }
+        ]), rows) %}
+      {% endfor %}
+      {{ govukTable({
+        head: [
+          {
+            text: 'CJA Code'
+          },
+          {
+            text: "Offence"
+          },
+          {
+            text: "Offence date"
+          },
+          {
+            text: 'Sentence start date'
+          }
+        ],
+        rows: rows
+      }) }}
+    {% else %}
+      <p>No sentence data found</p>
+    {% endif %}
+
+    {% if releaseDates.dates.length or prisonerDetails.confirmedReleaseDate %}
+      {% set rows = [] %}
+      {% if prisonerDetails.confirmedReleaseDate %}
+        {% set rows = (rows.push({ key: { text: 'Confirmed release date'  }, value: { text: prisonerDetails.confirmedReleaseDate | formatDate('d MMMM yyyy') } }), rows) %}
+      {% endif %}
+      {% for releaseDate in releaseDates.dates or [] %}
+        {% set rows = (rows.push({ key: { text: releaseDate.description + ' (' + releaseDate.type + ')'  }, value: { text: releaseDate.date | formatDate('d MMMM yyyy') } }), rows) %}
+      {% endfor %}
+      {{ govukSummaryList({
+          card: {
+            title: {
+              text: 'Release dates'
+            }
+          },
+          rows: rows
+        })}}
+    {% else %}
+      <p>No release dates found</p>
+    {% endif %}
   </div>
 </div>
 

@@ -1,21 +1,17 @@
 import { Request, Response } from 'express'
-import NonAssociationsService from '../../services/apis/nonAssociationsService'
 import CacheInterface from '../../data/cache/cacheInterface'
 import { ShareLink } from '../../interfaces/shareLink'
 import TransferSchedulerService from '../../services/apis/transferSchedulerService'
 import PrisonerSearchApiService from '../../services/apis/prisonerSearchService'
-import PrisonerAlertsService from '../../services/apis/prisonerAlertsService'
-import CaseNotesService from '../../services/apis/caseNotesService'
 import { components } from '../../@types/transferSchedulerApi'
 import Prisoner from '../../services/apis/model/prisoner'
+import TransferReportAdditionalDetailsService from '../../services/transferReportAdditionalDetailsService'
 
 export class TransferShareReportController {
   constructor(
     private readonly transferSchedulerService: TransferSchedulerService,
     private readonly prisonerSearchService: PrisonerSearchApiService,
-    private readonly nonAssociationsService: NonAssociationsService,
-    private readonly prisonerAlertsService: PrisonerAlertsService,
-    private readonly caseNotesService: CaseNotesService,
+    private readonly transferReportAdditionalDetailsService: TransferReportAdditionalDetailsService,
     private readonly shareLinkStore: CacheInterface<ShareLink>,
   ) {}
 
@@ -71,12 +67,8 @@ export class TransferShareReportController {
         label: transfer.stage === 'SCHEDULED' ? 'scheduled transfer' : 'planned transfer',
       },
       prisonerDetails: prisoner,
-      nonAssociations: await this.nonAssociationsService
-        .getPrisonerNonAssociations({ res }, prisoner.prisonerNumber)
-        .then(({ nonAssociations }) => nonAssociations.map(({ otherPrisonerDetails }) => otherPrisonerDetails)),
-      alerts: await this.prisonerAlertsService.getAlerts({ res }, prisoner.prisonerNumber),
-      caseNotes: await this.caseNotesService.getCaseNotes({ res }, prisoner.prisonerNumber),
       originalUrl: req.originalUrl, // needed for miniProfile
+      ...(await this.transferReportAdditionalDetailsService.getDetails({ res }, prisoner.prisonerNumber)),
     })
   }
 }

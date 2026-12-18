@@ -14,6 +14,7 @@ import { stubGetNonAssociations } from '../../../../integration_tests/mockApis/n
 import { stubGetPrisonerAlerts } from '../../../../integration_tests/mockApis/prisonerAlertsApi'
 import { stubSearchCaseNotes } from '../../../../integration_tests/mockApis/caseNotesApi'
 import { TransferShareReportPage } from '../../share-report/test.page'
+import { stubGetLatestReleaseDatesCalculations } from '../../../../integration_tests/mockApis/calculateReleaseDatesApi'
 
 test.describe('/transfers/:id/report', () => {
   test.beforeEach(async () => {
@@ -26,6 +27,7 @@ test.describe('/transfers/:id/report', () => {
       stubGetNonAssociations(testNonAssociationResponse),
       stubGetPrisonerAlerts(),
       stubSearchCaseNotes(),
+      stubGetLatestReleaseDatesCalculations(),
     ])
   })
 
