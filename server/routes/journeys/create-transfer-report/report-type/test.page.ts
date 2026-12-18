@@ -12,7 +12,7 @@ export class CreateReportTypePage extends BaseTestPage {
   }
 
   linkRadio() {
-    return this.radio('Share a DPS link with the transfer destination prison')
+    return this.radio('Share a DPS link with someone who has the destination prison in their caseload')
   }
 
   printRadio() {

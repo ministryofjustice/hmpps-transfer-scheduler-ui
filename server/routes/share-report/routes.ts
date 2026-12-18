@@ -6,9 +6,7 @@ import { Page } from '../../services/auditService'
 export const TransferShareReportRoutes = ({
   transferSchedulerService,
   prisonerSearchService,
-  nonAssociationsService,
-  prisonerAlertsService,
-  caseNotesService,
+  transferReportAdditionalDetailsService,
   shareLinkStore,
 }: Services) => {
   const { router, get } = BaseRouter()
@@ -16,9 +14,7 @@ export const TransferShareReportRoutes = ({
   const controller = new TransferShareReportController(
     transferSchedulerService,
     prisonerSearchService,
-    nonAssociationsService,
-    prisonerAlertsService,
-    caseNotesService,
+    transferReportAdditionalDetailsService,
     shareLinkStore,
   )
 

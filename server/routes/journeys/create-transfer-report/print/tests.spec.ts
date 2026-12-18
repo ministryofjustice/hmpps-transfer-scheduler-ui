@@ -12,6 +12,7 @@ import { injectJourneyData } from '../../../../../integration_tests/steps/journe
 import { stubGetNonAssociations } from '../../../../../integration_tests/mockApis/nonAssociationsApi'
 import { stubGetPrisonerAlerts } from '../../../../../integration_tests/mockApis/prisonerAlertsApi'
 import { stubSearchCaseNotes } from '../../../../../integration_tests/mockApis/caseNotesApi'
+import { stubGetLatestReleaseDatesCalculations } from '../../../../../integration_tests/mockApis/calculateReleaseDatesApi'
 
 test.describe('/create-transfer-report/print', () => {
   test.beforeEach(async ({ page }) => {
@@ -30,6 +31,7 @@ test.describe('/create-transfer-report/print', () => {
       stubGetNonAssociations(testNonAssociationResponse),
       stubGetPrisonerAlerts(),
       stubSearchCaseNotes(),
+      stubGetLatestReleaseDatesCalculations(),
     ])
     await login(page)
   })

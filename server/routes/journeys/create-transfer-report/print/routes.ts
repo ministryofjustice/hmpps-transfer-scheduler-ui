@@ -4,19 +4,19 @@ import { CreateTransferReportPrintController } from './controller'
 import { Page } from '../../../../services/auditService'
 
 export const CreateTransferReportPrintRoutes = ({
-  nonAssociationsService,
-  prisonerAlertsService,
-  caseNotesService,
+  transferReportAdditionalDetailsService,
+  populatePrisonerFromJourneyData,
 }: Services) => {
   const { router, get } = BaseRouter()
 
-  const controller = new CreateTransferReportPrintController(
-    nonAssociationsService,
-    prisonerAlertsService,
-    caseNotesService,
-  )
+  const controller = new CreateTransferReportPrintController(transferReportAdditionalDetailsService)
 
-  get('/', Page.PRINT_TRANSFER_REPORT, controller.GET)
+  get(
+    '/',
+    Page.PRINT_TRANSFER_REPORT,
+    populatePrisonerFromJourneyData(req => req.journeyData.prisonerDetails?.prisonerNumber),
+    controller.GET,
+  )
 
   return router
 }

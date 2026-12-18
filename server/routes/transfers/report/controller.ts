@@ -1,18 +1,14 @@
 import { Request, Response } from 'express'
-import NonAssociationsService from '../../../services/apis/nonAssociationsService'
 import { FLASH_KEY__SHARE_LINK } from '../../../utils/constants'
 import config from '../../../config'
 import CacheInterface from '../../../data/cache/cacheInterface'
 import { ShareLink } from '../../../interfaces/shareLink'
-import PrisonerAlertsService from '../../../services/apis/prisonerAlertsService'
-import CaseNotesService from '../../../services/apis/caseNotesService'
 import { randomString } from '../../../utils/utils'
+import TransferReportAdditionalDetailsService from '../../../services/transferReportAdditionalDetailsService'
 
 export class TransferReportController {
   constructor(
-    private readonly nonAssociationsService: NonAssociationsService,
-    private readonly prisonerAlertsService: PrisonerAlertsService,
-    private readonly caseNotesService: CaseNotesService,
+    private readonly transferReportAdditionalDetailsService: TransferReportAdditionalDetailsService,
     private readonly shareLinkStore: CacheInterface<ShareLink>,
   ) {}
 
@@ -20,13 +16,12 @@ export class TransferReportController {
     res.render('transfers/report/view', {
       showBreadcrumbs: true,
       transfer: req.middleware!.transfer,
-      nonAssociations: await this.nonAssociationsService
-        .getPrisonerNonAssociations({ res }, res.locals.prisonerDetails!.prisonerNumber)
-        .then(({ nonAssociations }) => nonAssociations.map(({ otherPrisonerDetails }) => otherPrisonerDetails)),
-      alerts: await this.prisonerAlertsService.getAlerts({ res }, res.locals.prisonerDetails!.prisonerNumber),
-      caseNotes: await this.caseNotesService.getCaseNotes({ res }, res.locals.prisonerDetails!.prisonerNumber),
       shareLink: req.flash(FLASH_KEY__SHARE_LINK)[0],
       ingressUrl: config.ingressUrl,
+      ...(await this.transferReportAdditionalDetailsService.getDetails(
+        { res },
+        res.locals.prisonerDetails!.prisonerNumber,
+      )),
     })
   }
 

@@ -3,21 +3,19 @@ import { BaseRouter } from '../../../common/routes'
 import { CreateTransferReportShareLinkController } from './controller'
 
 export const CreateTransferReportShareLinkRoutes = ({
-  nonAssociationsService,
-  prisonerAlertsService,
-  caseNotesService,
+  transferReportAdditionalDetailsService,
+  populatePrisonerFromJourneyData,
   shareLinkStore,
 }: Services) => {
   const { router, get, post } = BaseRouter()
 
-  const controller = new CreateTransferReportShareLinkController(
-    nonAssociationsService,
-    prisonerAlertsService,
-    caseNotesService,
-    shareLinkStore,
-  )
+  const controller = new CreateTransferReportShareLinkController(transferReportAdditionalDetailsService, shareLinkStore)
 
-  get('/', controller.GET)
+  get(
+    '/',
+    populatePrisonerFromJourneyData(req => req.journeyData.prisonerDetails?.prisonerNumber),
+    controller.GET,
+  )
   post('/', controller.POST)
 
   return router
