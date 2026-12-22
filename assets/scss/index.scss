@@ -1,22 +1,20 @@
-$govuk-global-styles: true;
-$path: "/assets/images/";
+@use 'pkg:govuk-frontend' with (
+  $govuk-global-styles: true,
+  $govuk-page-width: 1170px,
+);
+@use 'pkg:@ministryofjustice/frontend';
 
-$moj-page-width: 1170px;
-$govuk-page-width: $moj-page-width;
+@use 'node_modules/@ministryofjustice/hmpps-connect-dps-shared-items/dist/assets/scss/all';
+@use 'node_modules/accessible-autocomplete/dist/accessible-autocomplete.min';
 
-@import "govuk-frontend/dist/govuk/index";
-@import "@ministryofjustice/frontend/moj/all";
-@import '@ministryofjustice/hmpps-connect-dps-shared-items/dist/assets/scss/all';
-@import 'node_modules/accessible-autocomplete/dist/accessible-autocomplete.min';
-
-@import './components/header-bar';
-@import './overrides/local';
-@import './components/card';
-@import './components/mini-profile';
-@import './components/autocomplete';
-@import './components/hmpps-side-filter';
-@import './components/card-table';
-@import './components/api-error';
-@import './components/case_notes';
-@import './components/horizontal-search-form';
-@import './components/copy-button';
+@use './components/header-bar';
+@use './overrides/local';
+@use './components/card';
+@use './components/mini-profile';
+@use './components/autocomplete';
+@use './components/hmpps-side-filter';
+@use './components/card-table';
+@use './components/api-error';
+@use './components/case_notes';
+@use './components/horizontal-search-form';
+@use './components/copy-button';

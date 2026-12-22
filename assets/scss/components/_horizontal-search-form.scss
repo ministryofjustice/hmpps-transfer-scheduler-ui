@@ -1,3 +1,5 @@
+@use 'govuk-frontend/dist/govuk';
+
 .search-form {
   background-color: #F1F0EF;
   padding: 10px;
@@ -17,7 +19,7 @@
     background: white !important;
   }
 
-  @include govuk-media-query($from: desktop) {
+  @include govuk.govuk-media-query($from: desktop) {
     display: flex;
     flex-flow: row wrap;
 
@@ -35,7 +37,7 @@
     }
 
     >div {
-      margin-right: govuk-spacing(3);
+      margin-right: govuk.govuk-spacing(3);
     }
 
     .date-picker-container input {
@@ -43,12 +45,12 @@
     }
 
     label {
-      margin-bottom: govuk-spacing(1);
+      margin-bottom: govuk.govuk-spacing(1);
     }
 
     button {
-      margin-right: govuk-spacing(3);
-      margin-bottom: $govuk-border-width-form-element;
+      margin-right: govuk.govuk-spacing(3);
+      margin-bottom: govuk.$govuk-border-width-form-element;
     }
 
     a {
@@ -73,10 +75,10 @@
 
 .horizontal-links {
   >a {
-    margin-right: govuk-spacing(2);
+    margin-right: govuk.govuk-spacing(2);
   }
 
-  @include govuk-media-query($from: desktop) {
+  @include govuk.govuk-media-query($from: desktop) {
     display: flex;
 
     * {
@@ -85,7 +87,7 @@
     }
 
     >a {
-      margin-right: govuk-spacing(3);
+      margin-right: govuk.govuk-spacing(3);
     }
   }
 }

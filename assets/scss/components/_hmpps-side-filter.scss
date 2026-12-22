@@ -1,5 +1,7 @@
+@use 'govuk-frontend/dist/govuk';
+
 .hmpps-side-filter {
-  background-color: govuk-colour("black", $variant: "tint-95");
+  background-color: govuk.govuk-colour("black", $variant: "tint-95");
   padding: 30px 15px;
 
   &__header {
@@ -25,7 +27,7 @@
   }
 
   .govuk-checkboxes__label:before {
-    background-color: govuk-colour('white');
+    background-color: govuk.govuk-colour('white');
   }
 
   .govuk-checkboxes__label {
@@ -44,7 +46,7 @@
 
   &__reset-button {
     font-size: 16px;
-    color: $govuk-link-colour;
+    color: govuk.$govuk-link-colour;
     text-decoration: underline;
     text-underline-offset: .1em;
     cursor: pointer;
@@ -52,14 +54,14 @@
     border: none;
 
     &:hover {
-      color: $govuk-link-hover-colour;
+      color: govuk.$govuk-link-hover-colour;
     }
 
     &:focus, &:active {
       outline: 3px solid rgba(0,0,0,0);
-      color: $govuk-focus-text-colour;
-      background-color: $govuk-focus-colour;
-      box-shadow: 0 -2px $govuk-focus-colour, 0 4px $govuk-focus-text-colour;
+      color: govuk.$govuk-focus-text-colour;
+      background-color: govuk.$govuk-focus-colour;
+      box-shadow: 0 -2px govuk.$govuk-focus-colour, 0 4px govuk.$govuk-focus-text-colour;
       text-decoration: none;
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
