@@ -90,7 +90,7 @@ export default function createApp(services: Services): express.Application {
   app.use(
     retrieveCaseLoadData({
       logger,
-      prisonApiConfig: config.apis.prisonApi,
+      manageUsersApiConfig: config.apis.manageUsersApi,
     }),
   )
 
