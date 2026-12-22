@@ -86,6 +86,15 @@ export default {
       },
       agent: new AgentConfig(Number(get('COMPONENT_API_TIMEOUT_RESPONSE', 2500))),
     },
+    manageUsersApi: {
+      healthPath: '/health/ping',
+      url: get('MANAGE_USERS_API_URL', 'http://localhost:8082', requiredInProduction),
+      timeout: {
+        response: Number(get('MANAGE_USERS_API_TIMEOUT_RESPONSE', 3000)),
+        deadline: Number(get('MANAGE_USERS_API_TIMEOUT_DEADLINE', 3000)),
+      },
+      agent: new AgentConfig(Number(get('MANAGE_USERS_API_TIMEOUT_DEADLINE', 3000))),
+    },
     prisonApi: {
       healthPath: '/health/ping',
       url: get('PRISON_API_URL', 'http://127.0.0.1:8080', requiredInProduction),

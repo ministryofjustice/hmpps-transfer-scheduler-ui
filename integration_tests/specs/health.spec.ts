@@ -14,6 +14,7 @@ import { stubExternalMovementsPing } from '../mockApis/externalMovementsApi'
 import { stubPrisonAlertsPing } from '../mockApis/prisonerAlertsApi'
 import { stubCaseNotesPing } from '../mockApis/caseNotesApi'
 import { stubCalculateReleaseDatesPing } from '../mockApis/calculateReleaseDatesApi'
+import { stubManageUsersApiHealth } from '../mockApis/manageUsersApi'
 
 test.describe('Health', () => {
   test.afterEach(async () => {
@@ -36,6 +37,7 @@ test.describe('Health', () => {
         stubPrisonAlertsPing(),
         stubCaseNotesPing(),
         stubCalculateReleaseDatesPing(),
+        stubManageUsersApiHealth(),
       ])
     })
 
