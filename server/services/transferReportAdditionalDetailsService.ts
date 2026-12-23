@@ -20,7 +20,7 @@ export default class TransferReportAdditionalDetailsService {
       this.prisonerAlertsService.getAlerts(context, prisonNumber),
       this.caseNotesService.getCaseNotes(context, prisonNumber),
       this.calculateReleaseDatesService.getLatestReleaseDates(context, prisonNumber).catch(e => {
-        if (e.data.status === 404) return { dates: [] } // return empty array if no calculations are found
+        if (e.data?.status === 404) return { dates: [] } // return empty array if no calculations are found
         throw e
       }),
     ])
