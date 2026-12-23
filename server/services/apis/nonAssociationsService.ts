@@ -1,5 +1,4 @@
 import { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
-import { Response as SuperAgentResponse } from 'superagent'
 import CustomRestClient, { ApiRequestContext } from '../../data/customRestClient'
 import config from '../../config'
 import logger from '../../../logger'
@@ -14,15 +13,7 @@ export default class NonAssociationsService {
       config.apis.nonAssociationsApi,
       logger,
       authenticationClient,
-      true,
-      (retry?: boolean) => (err: Error, res: SuperAgentResponse) => {
-        if (!retry) return false
-        if (err) return true
-        if (res?.statusCode) {
-          return res.statusCode >= 500
-        }
-        return undefined
-      },
+      false,
     )
   }
 

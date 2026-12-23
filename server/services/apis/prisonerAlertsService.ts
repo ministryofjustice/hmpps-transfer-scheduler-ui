@@ -1,4 +1,3 @@
-import { Response as SuperAgentResponse } from 'superagent'
 import type { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
 import CustomRestClient, { ApiRequestContext } from '../../data/customRestClient'
 import config from '../../config'
@@ -14,14 +13,6 @@ export default class PrisonerAlertsService {
       logger,
       authenticationClient,
       false,
-      (retry?: boolean) => (err: Error, res: SuperAgentResponse) => {
-        if (!retry) return false
-        if (err) return true
-        if (res?.statusCode) {
-          return res.statusCode >= 500
-        }
-        return undefined
-      },
     )
   }
 
