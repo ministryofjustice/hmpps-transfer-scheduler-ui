@@ -28,7 +28,7 @@ test.describe('homepage', () => {
 
     await verifyAuditEvents([
       {
-        what: 'PAGE_VIEW',
+        what: 'PAGE_VIEW__HOMEPAGE',
         subjectType: 'NOT_APPLICABLE',
         details: expect.stringContaining(`"pageName":"HOMEPAGE","activeCaseLoadId":"LEI"`),
         service: 'hmpps-transfer-scheduler-ui',
