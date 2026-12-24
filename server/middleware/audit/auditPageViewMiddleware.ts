@@ -19,13 +19,17 @@ export const auditPageViewMiddleware =
         res.setAuditDetails.prisonNumber(res.locals.prisonerDetails.prisonerNumber)
       }
 
+      const pageNameSuffix = res.locals?.auditEvent?.details?.pageName
+        ? `__${res.locals?.auditEvent?.details?.pageName}`
+        : ''
+
       return {
         ...res.locals.auditEvent,
         details: {
           ...res.locals?.auditEvent?.details,
           activeCaseLoadId: res.locals.user.getActiveCaseloadId(),
         },
-        what: isAttempt ? 'PAGE_VIEW_ACCESS_ATTEMPT' : 'PAGE_VIEW',
+        what: isAttempt ? `PAGE_VIEW_ACCESS_ATTEMPT${pageNameSuffix}` : `PAGE_VIEW${pageNameSuffix}`,
       }
     }
 

@@ -97,7 +97,7 @@ test.describe('/scheduled-transfers', () => {
 
     await verifyAuditEvents([
       {
-        what: 'PAGE_VIEW',
+        what: 'PAGE_VIEW__BROWSE_PLANNED_TRANSFERS',
         subjectType: 'SEARCH_TERM',
         subjectId: 'test',
         details: expect.stringContaining(

@@ -71,7 +71,7 @@ test.describe('/view-court-appearance-history', () => {
 
     await verifyAuditEvents([
       {
-        what: 'PAGE_VIEW',
+        what: 'PAGE_VIEW__TRANSFER_HISTORY',
         subjectType: 'PRISONER_ID',
         subjectId: 'A9965EA',
         details: expect.stringContaining(`"pageName":"TRANSFER_HISTORY","activeCaseLoadId":"LEI"`),
